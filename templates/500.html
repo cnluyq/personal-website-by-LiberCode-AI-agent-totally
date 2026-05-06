@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}500 - 服务器错误 | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-light py-20">
+    <div class="text-center max-w-lg mx-auto px-4">
+        <!-- Error Icon -->
+        <div class="mb-8">
+            <div class="w-32 h-32 mx-auto bg-red-100 rounded-full flex items-center justify-center">
+                <i class="fas fa-times-circle text-6xl text-red-500"></i>
+            </div>
+        </div>
+        
+        <!-- Error Code -->
+        <h1 class="text-8xl font-bold text-red-500 mb-4">500</h1>
+        
+        <!-- Message -->
+        <h2 class="text-2xl font-bold text-dark mb-4">服务器出错了</h2>
+        <p class="text-gray-600 mb-8">
+            抱歉，服务器遇到了一些问题。
+            <br>
+            请稍后再试或联系管理员。
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
+                <i class="fas fa-home mr-2"></i>
+                返回首页
+            </a>
+            <button onclick="location.reload()" class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-semibold rounded-xl border-2 border-primary hover:bg-primary/5 transition-all">
+                <i class="fas fa-sync-alt mr-2"></i>
+                刷新页面
+            </button>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="mt-12 pt-8 border-t border-gray-200">
+            <p class="text-gray-500 mb-4">问题持续存在？</p>
+            <a href="mailto:{{ profile.email if profile else 'support@example.com' }}" 
+               class="inline-flex items-center px-6 py-3 bg-gray-100 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors">
+                <i class="fas fa-envelope mr-2"></i>
+                联系支持
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

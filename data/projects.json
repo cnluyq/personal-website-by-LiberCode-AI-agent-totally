@@ -1,0 +1,82 @@
+{
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "智能任务管理系统",
+      "description": "基于AI驱动的任务管理平台，支持自然语言输入、智能优先级排序和自动时间分配。系统采用微服务架构，实现了高可用和高扩展。",
+      "image": "/static/images/projects/task-manager.jpg",
+      "tags": ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Docker"],
+      "github": "https://github.com/zhangsan/task-manager",
+      "demo": "https://taskmanager.example.com",
+      "startDate": "2024-01",
+      "endDate": "2024-06",
+      "status": "已完成",
+      "featured": true
+    },
+    {
+      "id": "project-2",
+      "title": "实时数据可视化平台",
+      "description": "企业级实时数据大屏解决方案，支持多种数据源接入、拖拽式仪表盘设计和实时WebSocket数据推送。",
+      "image": "/static/images/projects/data-viz.jpg",
+      "tags": ["Vue.js", "Node.js", "WebSocket", "D3.js", "MongoDB"],
+      "github": "https://github.com/zhangsan/data-viz-platform",
+      "demo": null,
+      "startDate": "2023-08",
+      "endDate": "2023-12",
+      "status": "已完成",
+      "featured": true
+    },
+    {
+      "id": "project-3",
+      "title": "开源电商后台系统",
+      "description": "一套功能完善的电商管理后台，包含商品管理、订单处理、用户管理、数据分析等核心模块。采用前后端分离架构，支持多租户部署。",
+      "image": "/static/images/projects/ecommerce.jpg",
+      "tags": ["Django", "DRF", "Vue3", "Element Plus", "MySQL"],
+      "github": "https://github.com/zhangsan/ecommerce-admin",
+      "demo": "https://ecommerce-demo.example.com",
+      "startDate": "2023-03",
+      "endDate": "2023-08",
+      "status": "维护中",
+      "featured": true
+    },
+    {
+      "id": "project-4",
+      "title": "个人AI助手",
+      "description": "基于大语言模型的个人智能助手Chrome扩展，支持网页内容总结、智能问答、代码解释等功能。",
+      "image": "/static/images/projects/ai-assistant.jpg",
+      "tags": ["JavaScript", "Chrome Extension", "OpenAI API", "Manifest V3"],
+      "github": "https://github.com/zhangsan/ai-assistant",
+      "demo": null,
+      "startDate": "2024-03",
+      "endDate": "进行中",
+      "status": "开发中",
+      "featured": false
+    },
+    {
+      "id": "project-5",
+      "title": "云原生监控告警系统",
+      "description": "面向容器化环境的监控与告警解决方案，支持Prometheus指标采集、Grafana可视化展示和自定义告警策略。",
+      "image": "/static/images/projects/monitoring.jpg",
+      "tags": ["Go", "Prometheus", "Grafana", "Kubernetes", "AlertManager"],
+      "github": "https://github.com/zhangsan/cloud-monitor",
+      "demo": null,
+      "startDate": "2023-10",
+      "endDate": "2024-02",
+      "status": "已完成",
+      "featured": false
+    },
+    {
+      "id": "project-6",
+      "title": "技术博客平台",
+      "description": "支持Markdown编辑、代码高亮、评论互动的技术博客系统，采用SSR优化SEO，支持PWA离线访问。",
+      "image": "/static/images/projects/blog.jpg",
+      "tags": ["Next.js", "Node.js", "Prisma", "PostgreSQL", "Vercel"],
+      "github": "https://github.com/zhangsan/tech-blog",
+      "demo": "https://blog.example.com",
+      "startDate": "2022-11",
+      "endDate": "2023-02",
+      "status": "维护中",
+      "featured": false
+    }
+  ]
+}

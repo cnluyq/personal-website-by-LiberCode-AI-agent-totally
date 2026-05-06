@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "name": "编程语言",
+      "icon": "fa-code",
+      "skills": [
+        {"name": "Python", "level": 95, "icon": "fab fa-python"},
+        {"name": "JavaScript", "level": 90, "icon": "fab fa-js"},
+        {"name": "TypeScript", "level": 85, "icon": "fab fa-js-square"},
+        {"name": "Go", "level": 70, "icon": "fab fa-golang"},
+        {"name": "Java", "level": 65, "icon": "fab fa-java"}
+      ]
+    },
+    {
+      "name": "前端框架",
+      "icon": "fa-laptop-code",
+      "skills": [
+        {"name": "React", "level": 90, "icon": "fab fa-react"},
+        {"name": "Vue.js", "level": 85, "icon": "fab fa-vuejs"},
+        {"name": "Tailwind CSS", "level": 88, "icon": "fab fa-css3"},
+        {"name": "HTML5/CSS3", "level": 95, "icon": "fab fa-html5"}
+      ]
+    },
+    {
+      "name": "后端框架",
+      "icon": "fa-server",
+      "skills": [
+        {"name": "Flask", "level": 95, "icon": "fab fa-python"},
+        {"name": "Django", "level": 85, "icon": "fab fa-python"},
+        {"name": "FastAPI", "level": 90, "icon": "fab fa-python"},
+        {"name": "Node.js/Express", "level": 80, "icon": "fab fa-node"}
+      ]
+    },
+    {
+      "name": "数据库与存储",
+      "icon": "fa-database",
+      "skills": [
+        {"name": "PostgreSQL", "level": 88, "icon": "fas fa-database"},
+        {"name": "MySQL", "level": 85, "icon": "fas fa-database"},
+        {"name": "MongoDB", "level": 80, "icon": "fas fa-leaf"},
+        {"name": "Redis", "level": 82, "icon": "fas fa-memory"},
+        {"name": "Elasticsearch", "level": 70, "icon": "fas fa-search"}
+      ]
+    },
+    {
+      "name": "DevOps与云",
+      "icon": "fa-cloud",
+      "skills": [
+        {"name": "Docker", "level": 90, "icon": "fab fa-docker"},
+        {"name": "Kubernetes", "level": 75, "icon": "fas fa-dharmachakra"},
+        {"name": "AWS", "level": 80, "icon": "fab fa-aws"},
+        {"name": "CI/CD", "level": 85, "icon": "fas fa-sync-alt"},
+        {"name": "Git/GitHub", "level": 95, "icon": "fab fa-git-alt"}
+      ]
+    },
+    {
+      "name": "AI与数据",
+      "icon": "fa-brain",
+      "skills": [
+        {"name": "TensorFlow/PyTorch", "level": 75, "icon": "fas fa-robot"},
+        {"name": "Pandas/NumPy", "level": 88, "icon": "fas fa-table"},
+        {"name": "OpenAI API", "level": 85, "icon": "fas fa-brain"},
+        {"name": "Machine Learning", "level": 78, "icon": "fas fa-project-diagram"}
+      ]
+    }
+  ]
+}

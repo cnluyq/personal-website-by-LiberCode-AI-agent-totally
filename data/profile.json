@@ -1,0 +1,22 @@
+{
+  "name": "张三",
+  "title": "全栈开发工程师",
+  "avatar": "/static/images/profile.jpg",
+  "tagline": "用代码构建未来，让技术创造价值",
+  "bio": "我是张三，一名热爱技术的全栈开发工程师，拥有5年软件开发经验。专注于Web应用开发、云原生架构和人工智能应用。擅长Python、JavaScript等主流技术栈，热衷于探索新技术并将其应用于实际项目中。",
+  "roles": [
+    "全栈开发者",
+    "AI 爱好者",
+    "开源贡献者"
+  ],
+  "location": "中国·北京",
+  "email": "zhangsan@example.com",
+  "phone": "+86 138-0000-0000",
+  "social": {
+    "github": "https://github.com/zhangsan",
+    "linkedin": "https://linkedin.com/in/zhangsan",
+    "twitter": "https://twitter.com/zhangsan",
+    "wechat": "zhangsan_wechat"
+  },
+  "resume": "/static/resume.pdf"
+}

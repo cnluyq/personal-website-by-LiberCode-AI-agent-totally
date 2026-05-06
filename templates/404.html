@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}404 - 页面未找到 | {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="min-h-screen flex items-center justify-center bg-light py-20">
+    <div class="text-center max-w-lg mx-auto px-4">
+        <!-- Error Icon -->
+        <div class="mb-8">
+            <div class="w-32 h-32 mx-auto bg-primary/10 rounded-full flex items-center justify-center">
+                <i class="fas fa-exclamation-triangle text-6xl text-primary"></i>
+            </div>
+        </div>
+        
+        <!-- Error Code -->
+        <h1 class="text-8xl font-bold text-primary mb-4">404</h1>
+        
+        <!-- Message -->
+        <h2 class="text-2xl font-bold text-dark mb-4">页面未找到</h2>
+        <p class="text-gray-600 mb-8">
+            抱歉，您访问的页面不存在或已被移除。
+            <br>
+            请检查URL或返回首页。
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
+                <i class="fas fa-home mr-2"></i>
+                返回首页
+            </a>
+            <a href="javascript:history.back()" class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-semibold rounded-xl border-2 border-primary hover:bg-primary/5 transition-all">
+                <i class="fas fa-arrow-left mr-2"></i>
+                返回上页
+            </a>
+        </div>
+        
+        <!-- Suggested Links -->
+        <div class="mt-12 pt-8 border-t border-gray-200">
+            <p class="text-gray-500 mb-4">您可能想访问：</p>
+            <div class="flex flex-wrap gap-3 justify-center">
+                <a href="#about" class="px-4 py-2 bg-white rounded-lg text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                    关于我
+                </a>
+                <a href="#skills" class="px-4 py-2 bg-white rounded-lg text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                    技能专长
+                </a>
+                <a href="#projects" class="px-4 py-2 bg-white rounded-lg text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                    项目作品
+                </a>
+                <a href="#contact" class="px-4 py-2 bg-white rounded-lg text-gray-600 hover:text-primary hover:shadow-md transition-all">
+                    联系方式
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

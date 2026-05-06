@@ -1,0 +1,366 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile.name if profile else '张三' }} - {{ profile.title if profile else '全栈开发工程师' }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center">
+            <!-- Avatar -->
+            <div class="mb-8 inline-block relative">
+                <div class="w-40 h-40 md:w-48 md:h-48 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-gradient-to-br from-primary to-secondary">
+                    <div class="w-full h-full flex items-center justify-center text-white text-6xl font-bold">
+                        {{ profile.name[0] if profile and profile.name else '张' }}
+                    </div>
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white shadow-lg">
+                    <i class="fas fa-code"></i>
+                </div>
+            </div>
+
+            <!-- Roles Tags -->
+            <div class="flex flex-wrap justify-center gap-3 mb-6">
+                {% if profile and profile.roles %}
+                    {% for role in profile.roles %}
+                    <span class="px-4 py-2 bg-white rounded-full shadow-md text-sm font-medium text-gray-700 border border-gray-100">
+                        {% if loop.index == 1 %}<i class="fas fa-laptop-code mr-2 text-primary"></i>
+                        {% elif loop.index == 2 %}<i class="fas fa-brain mr-2 text-secondary"></i>
+                        {% else %}<i class="fas fa-heart mr-2 text-accent"></i>
+                        {% endif %}
+                        {{ role }}
+                    </span>
+                    {% endfor %}
+                {% else %}
+                    <span class="px-4 py-2 bg-white rounded-full shadow-md text-sm font-medium text-gray-700">
+                        <i class="fas fa-laptop-code mr-2 text-primary"></i>全栈开发者
+                    </span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-md text-sm font-medium text-gray-700">
+                        <i class="fas fa-brain mr-2 text-secondary"></i>AI 爱好者
+                    </span>
+                    <span class="px-4 py-2 bg-white rounded-full shadow-md text-sm font-medium text-gray-700">
+                        <i class="fas fa-heart mr-2 text-accent"></i>开源贡献者
+                    </span>
+                {% endif %}
+            </div>
+
+            <!-- Name -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-dark mb-4">
+                你好，我是 <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">{{ profile.name if profile else '张三' }}</span>
+            </h1>
+
+            <!-- Title -->
+            <p class="text-xl md:text-2xl text-gray-600 mb-6">
+                {{ profile.title if profile else '全栈开发工程师' }}
+            </p>
+
+            <!-- Tagline -->
+            <p class="text-lg text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                {{ profile.tagline if profile else '用代码构建未来，让技术创造价值' }}
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#projects" class="inline-flex items-center justify-center px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl group">
+                    <i class="fas fa-project-diagram mr-3 group-hover:rotate-12 transition-transform"></i>
+                    查看项目
+                </a>
+                <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-semibold rounded-xl border-2 border-primary hover:bg-primary/5 transition-all group">
+                    <i class="fas fa-envelope mr-3 group-hover:scale-110 transition-transform"></i>
+                    联系我
+                </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex justify-center gap-4 mt-12">
+                {% if profile and profile.social %}
+                    {% if profile.social.github %}
+                    <a href="{{ profile.social.github }}" target="_blank" class="w-12 h-12 rounded-xl bg-white shadow-md flex items-center justify-center text-gray-600 hover:text-primary hover:shadow-lg transition-all">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    {% endif %}
+                    {% if profile.social.linkedin %}
+                    <a href="{{ profile.social.linkedin }}" target="_blank" class="w-12 h-12 rounded-xl bg-white shadow-md flex items-center justify-center text-gray-600 hover:text-primary hover:shadow-lg transition-all">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    {% endif %}
+                    {% if profile.social.twitter %}
+                    <a href="{{ profile.social.twitter }}" target="_blank" class="w-12 h-12 rounded-xl bg-white shadow-md flex items-center justify-center text-gray-600 hover:text-primary hover:shadow-lg transition-all">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <a href="#about" class="text-gray-400 hover:text-primary transition-colors">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">关于我</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark">个人简介</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Image/Stats -->
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-primary to-primary/80 rounded-2xl p-6 text-white text-center shadow-lg">
+                    <div class="text-4xl font-bold mb-2">5+</div>
+                    <div class="text-primary-foreground/80">年开发经验</div>
+                </div>
+                <div class="bg-gradient-to-br from-secondary to-secondary/80 rounded-2xl p-6 text-white text-center shadow-lg">
+                    <div class="text-4xl font-bold mb-2">20+</div>
+                    <div class="text-secondary-foreground/80">完成项目</div>
+                </div>
+                <div class="bg-gradient-to-br from-accent to-accent/80 rounded-2xl p-6 text-white text-center shadow-lg">
+                    <div class="text-4xl font-bold mb-2">15+</div>
+                    <div class="text-accent-foreground/80">技术栈</div>
+                </div>
+                <div class="bg-white border-2 border-gray-200 rounded-2xl p-6 flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-award text-4xl text-primary mb-2"></i>
+                        <div class="text-gray-600">持续学习</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio -->
+            <div class="prose prose-lg max-w-none">
+                <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+                    {{ profile.bio if profile else '我是一名热爱技术的全栈开发工程师，拥有5年软件开发经验。专注于Web应用开发、云原生架构和人工智能应用。' }}
+                </p>
+
+                <!-- Info Grid -->
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                    <div class="flex items-center space-x-3 bg-gray-50 p-4 rounded-xl">
+                        <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">所在地</div>
+                            <div class="font-medium text-dark">{{ profile.location if profile else '中国·北京' }}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-gray-50 p-4 rounded-xl">
+                        <div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-500">邮箱</div>
+                            <div class="font-medium text-dark">{{ profile.email if profile else 'zhangsan@example.com' }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-24 bg-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-semibold mb-4">技能专长</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark">技术能力</h2>
+        </div>
+
+        {% if skills and skills.categories %}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for category in skills.categories %}
+            <div class="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow border border-gray-100">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                        <i class="fas {{ category.icon }}"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-dark">{{ category.name }}</h3>
+                </div>
+
+                <div class="space-y-4">
+                    {% for skill in category.skills %}
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-gray-700">
+                                <i class="{{ skill.icon }} mr-2"></i>{{ skill.name }}
+                            </span>
+                            <span class="text-xs font-semibold text-primary">{{ skill.level }}%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full"
+                                 data-level="{{ skill.level }}" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center text-gray-500">
+            <i class="fas fa-code text-4xl mb-4"></i>
+            <p>技能数据加载中...</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-4">项目经历</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark">精选作品</h2>
+        </div>
+
+        {% if projects and projects.projects %}
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in projects.projects %}
+            {% if project.featured %}
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100">
+                <!-- Image -->
+                <div class="relative h-48 bg-gradient-to-br from-primary/20 to-secondary/20 overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fas fa-project-diagram text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+                    <!-- Status Badge -->
+                    <div class="absolute top-4 right-4">
+                        <span class="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full text-xs font-medium text-{{ 'green' if project.status == '已完成' else 'yellow' if project.status == '开发中' else 'blue' }}-600">
+                            {{ project.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-dark mb-3 group-hover:text-primary transition-colors">
+                        {{ project.title }}
+                    </h3>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ project.description }}</p>
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        {% for tag in project.tags[:3] %}
+                        <span class="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600">{{ tag }}</span>
+                        {% endfor %}
+                        {% if project.tags|length > 3 %}
+                        <span class="px-2 py-1 bg-gray-100 rounded text-xs text-gray-600">+{{ project.tags|length - 3 }}</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Links -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                        <div class="text-sm text-gray-500">
+                            <i class="far fa-calendar-alt mr-1"></i> {{ project.startDate }} - {{ project.endDate }}
+                        </div>
+                        <div class="flex gap-3">
+                            {% if project.github %}
+                            <a href="{{ project.github }}" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                                <i class="fab fa-github text-xl"></i>
+                            </a>
+                            {% endif %}
+                            {% if project.demo %}
+                            <a href="{{ project.demo }}" target="_blank" class="text-gray-400 hover:text-primary transition-colors">
+                                <i class="fas fa-external-link-alt text-xl"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- View All Button -->
+        <div class="text-center mt-12">
+            <a href="#" class="inline-flex items-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary hover:text-white transition-all">
+                查看所有项目
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        {% else %}
+        <div class="text-center text-gray-500">
+            <i class="fas fa-folder-open text-4xl mb-4"></i>
+            <p>项目数据加载中...</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-24 bg-gradient-to-br from-primary/5 to-secondary/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold mb-4">联系我</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-dark">开始合作</h2>
+            <p class="text-gray-600 mt-4 max-w-2xl mx-auto">有任何问题或合作意向，欢迎随时与我联系</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <!-- Email -->
+            <a href="mailto:{{ profile.email if profile else 'zhangsan@example.com' }}" class="group bg-white rounded-2xl p-8 text-center shadow-md hover:shadow-xl transition-all border border-gray-100">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-dark mb-2">电子邮件</h3>
+                <p class="text-gray-600">{{ profile.email if profile else 'zhangsan@example.com' }}</p>
+            </a>
+
+            <!-- Location -->
+            <div class="group bg-white rounded-2xl p-8 text-center shadow-md hover:shadow-xl transition-all border border-gray-100">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-all">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-dark mb-2">位置</h3>
+                <p class="text-gray-600">{{ profile.location if profile else '中国·北京' }}</p>
+            </div>
+
+            <!-- Resume -->
+            <a href="{{ profile.resume if profile else '/static/resume.pdf' }}" class="group bg-white rounded-2xl p-8 text-center shadow-md hover:shadow-xl transition-all border border-gray-100">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all">
+                    <i class="fas fa-file-alt text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-dark mb-2">简历下载</h3>
+                <p class="text-gray-600">获取完整简历</p>
+            </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex justify-center gap-4 mt-12">
+            {% if profile and profile.social %}
+                {% if profile.social.github %}
+                <a href="{{ profile.social.github }}" target="_blank" class="px-6 py-3 bg-white rounded-xl shadow-md text-gray-600 hover:text-primary hover:shadow-lg transition-all flex items-center">
+                    <i class="fab fa-github text-xl mr-2"></i> GitHub
+                </a>
+                {% endif %}
+                {% if profile.social.linkedin %}
+                <a href="{{ profile.social.linkedin }}" target="_blank" class="px-6 py-3 bg-white rounded-xl shadow-md text-gray-600 hover:text-primary hover:shadow-lg transition-all flex items-center">
+                    <i class="fab fa-linkedin text-xl mr-2"></i> LinkedIn
+                </a>
+                {% endif %}
+                {% if profile.social.twitter %}
+                <a href="{{ profile.social.twitter }}" target="_blank" class="px-6 py-3 bg-white rounded-xl shadow-md text-gray-600 hover:text-primary hover:shadow-lg transition-all flex items-center">
+                    <i class="fab fa-twitter text-xl mr-2"></i> Twitter
+                </a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

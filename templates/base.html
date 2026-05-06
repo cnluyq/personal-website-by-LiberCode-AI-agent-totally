@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ site_description }}">
+    <meta name="author" content="{{ profile.name if profile else '张三' }}">
+    <meta name="keywords" content="全栈开发, Python, JavaScript, 后端开发, 前端开发, Flask, React, Vue">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:title" content="{{ title if title else site_name }}">
+    <meta property="og:description" content="{{ site_description }}">
+    <meta property="og:image" content="{{ profile.avatar if profile else '/static/images/profile.jpg' }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title if title else site_name }}">
+    <meta name="twitter:description" content="{{ site_description }}">
+    <meta name="twitter:image" content="{{ profile.avatar if profile else '/static/images/profile.jpg' }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.ico">
+    
+    <!-- Title -->
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        gray: '#6B7280',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="font-sans bg-light text-dark antialiased">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-lg shadow-lg group-hover:shadow-xl transition-shadow">
+                        {{ profile.name[0] if profile and profile.name else '张' }}
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        {{ profile.name if profile else '张三' }}
+                    </span>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        首页
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        关于我
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#skills" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        技能
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        项目
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="nav-link text-gray-600 hover:text-primary font-medium transition-colors relative group">
+                        联系
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="{{ profile.resume if profile else '/static/resume.pdf' }}" 
+                       class="inline-flex items-center px-6 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-all shadow-md hover:shadow-lg">
+                        <i class="fas fa-download mr-2"></i>
+                        下载简历
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary font-medium transition-colors">
+                    <i class="fas fa-home w-6"></i> 首页
+                </a>
+                <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary font-medium transition-colors">
+                    <i class="fas fa-user w-6"></i> 关于我
+                </a>
+                <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary font-medium transition-colors">
+                    <i class="fas fa-code w-6"></i> 技能
+                </a>
+                <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary font-medium transition-colors">
+                    <i class="fas fa-project-diagram w-6"></i> 项目
+                </a>
+                <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-primary font-medium transition-colors">
+                    <i class="fas fa-envelope w-6"></i> 联系
+                </a>
+                <div class="pt-2 border-t border-gray-100">
+                    <a href="{{ profile.resume if profile else '/static/resume.pdf' }}" 
+                       class="flex items-center justify-center px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors">
+                        <i class="fas fa-download mr-2"></i>
+                        下载简历
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="pt-16">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Logo & Description -->
+                <div>
+                    <a href="/" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold">
+                            {{ profile.name[0] if profile and profile.name else '张' }}
+                        </div>
+                        <span class="text-xl font-bold text-white">
+                            {{ profile.name if profile else '张三' }}
+                        </span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        {{ profile.tagline if profile else '用代码构建未来，让技术创造价值' }}
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-white transition-colors">技能专长</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition-colors">项目作品</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">联系方式</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Social Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">社交媒体</h4>
+                    <div class="flex space-x-4">
+                        {% if profile and profile.social %}
+                            {% if profile.social.github %}
+                            <a href="{{ profile.social.github }}" target="_blank" 
+                               class="w-10 h-10 rounded-lg bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-github text-lg"></i>
+                            </a>
+                            {% endif %}
+                            {% if profile.social.linkedin %}
+                            <a href="{{ profile.social.linkedin }}" target="_blank" 
+                               class="w-10 h-10 rounded-lg bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-linkedin-in text-lg"></i>
+                            </a>
+                            {% endif %}
+                            {% if profile.social.twitter %}
+                            <a href="{{ profile.social.twitter }}" target="_blank" 
+                               class="w-10 h-10 rounded-lg bg-gray-700 flex items-center justify-center text-gray-300 hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-twitter text-lg"></i>
+                            </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                    <p class="text-gray-400 text-sm mt-4">
+                        <i class="fas fa-envelope mr-2"></i>
+                        {{ profile.email if profile else 'zhangsan@example.com' }}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    &copy; {{ current_year }} {{ profile.name if profile else '张三' }}. 保留所有权利。
+                </p>
+                <p class="text-gray-500 text-sm mt-2 md:mt-0">
+                    使用 <i class="fab fa-python text-yellow-400 mx-1"></i> Flask + 
+                    <i class="fab fa-css3 text-blue-400 mx-1"></i> Tailwind CSS 构建
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" 
+            class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg opacity-0 invisible transform translate-y-4 transition-all duration-300 z-40 hover:bg-primary/90 hover:shadow-xl">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
